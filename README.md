@@ -39,6 +39,10 @@
 | [Функциональные требования (FR)](02-system-requirements/functional-requirements.md) | Функциональность и трассировка требований |
 | [Нефункциональные требования (NFR)](02-system-requirements/non-functional-requirements.md) | Производительность, безопасность, надёжность |
 | [Техническое задание](employee_efficiency_public.docx) | Обезличенное ТЗ |
+| [Ролевая модель (RBAC)](04-role-model/role-model.md) | Роли и правила назначения |
+| [Матрица прав доступа](04-role-model/access-matrix.md) | Разрешения и ограничения |
+| [Алгоритм авторизации](04-role-model/authorization-flow.md) | Диаграмма определения прав доступа |
+
 
 ## О материалах проекта
 
