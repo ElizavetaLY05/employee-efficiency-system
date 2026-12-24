@@ -1,0 +1,80 @@
+
+@startuml
+
+title SD-003. Выбор сотрудника
+
+autonumber
+skinparam shadowing false
+hide footbox
+
+actor "Пользователь" as User
+boundary "Frontend" as UI
+control "Backend" as API
+control "Модуль расчётов" as Calc
+database "База данных" as DB
+
+User -> UI : Нажать на строку сотрудника
+activate UI
+
+alt Сотрудник не выбран\nили выбран другой сотрудник
+
+    UI -> UI : Установить selectedEmployeeId
+
+else Повторное нажатие\nна выбранного сотрудника
+
+    UI -> UI : Сбросить selectedEmployeeId
+
+end
+
+UI -> API : Запросить данные графиков\n(departmentId, employeeId, period)
+activate API
+
+API -> API : Проверить права доступа
+
+alt Доступ разрешён
+
+    alt Выбран сотрудник
+
+        API -> DB : Получить записи сотрудника
+        DB --> API : Данные сотрудника
+
+    else Сотрудник не выбран
+
+        API -> DB : Получить записи отдела
+        DB --> API : Данные отдела
+
+    end
+
+    API -> Calc : Рассчитать показатели графиков
+    activate Calc
+
+    Calc -> Calc : Рассчитать распределение часов
+    Calc -> Calc : Рассчитать динамику показателей
+
+    Calc --> API : Данные графиков
+    deactivate Calc
+
+    API --> UI : Обновлённые данные
+
+    UI -> UI : Обновить круговую диаграмму (Г)
+    UI -> UI : Обновить линейный график (Д)
+
+    note right of UI
+        Карточки отдела (Б)
+        и состав таблицы (В)
+        остаются без изменений.
+    end note
+
+    UI --> User : Обновлённые графики
+
+else Доступ запрещён
+
+    API --> UI : Отказ в доступе
+    UI --> User : Недостаточно прав
+
+end
+
+deactivate API
+deactivate UI
+
+@enduml
