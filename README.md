@@ -46,6 +46,9 @@
 | [Словарь данных](05-data-model/data-dictionary.md) | Атрибуты, типы данных и ключи |
 | [ER-диаграмма](05-data-model/erd.md) | Логическая модель данных |
 | [Правила качества данных](05-data-model/data-quality-rules.md) | Проверки целостности и SQL-запросы |
+| [Описание бизнес-процесса](06-diagrams/bpmn/process-description.md) | Участники, этапы, AS-IS и TO-BE |
+| [BPMN AS-IS](06-diagrams/bpmn/AS-IS.svg) | Исходный процесс получения отчётности |
+| [BPMN TO-BE](06-diagrams/bpmn/TO-BE.svg) | Целевой автоматизированный процесс |
 
 
 
