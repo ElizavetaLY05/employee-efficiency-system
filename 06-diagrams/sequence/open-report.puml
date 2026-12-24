@@ -1,0 +1,74 @@
+
+@startuml
+
+title SD-001. Открытие отчёта
+
+autonumber
+skinparam shadowing false
+hide footbox
+
+actor "Пользователь" as User
+boundary "Frontend" as UI
+control "Backend" as API
+control "Модуль расчётов" as Calc
+database "База данных" as DB
+
+User -> UI : Открыть отчёт
+activate UI
+
+UI -> API : Запросить данные отчёта
+activate API
+
+API -> API : Проверить авторизацию
+
+alt Пользователь авторизован
+
+    API -> DB : Получить данные пользователя\nи сведения об отделах
+    DB --> API : Users, Departments
+
+    API -> API : Определить роль\nи область доступа
+
+    alt Пользователь имеет права доступа
+
+        alt Руководитель отдела
+            API -> API : Определить собственный отдел
+        else Администратор
+            API -> API : Выбрать отдел «Офис»
+        end
+
+        API -> API : Установить текущий месяц
+
+        API -> DB : Получить сотрудников отдела,\nзаписи времени и нормативы
+        DB --> API : Users, ISSUE REPORTS,\nMONTH OPTIONS
+
+        API -> Calc : Передать исходные данные
+        activate Calc
+
+        Calc -> Calc : Рассчитать показатели
+        Calc -> Calc : Агрегировать данные отдела
+        Calc -> Calc : Подготовить данные графиков
+
+        Calc --> API : Рассчитанные показатели
+        deactivate Calc
+
+        API --> UI : Данные отчёта
+
+        UI -> UI : Настроить доступность фильтра отдела
+        UI -> UI : Отобразить блоки А, Б, В, Г, Д
+
+        UI --> User : Отчёт по эффективности
+
+    else Недостаточно прав
+        API --> UI : Отказ в доступе
+        UI --> User : Доступ запрещён
+    end
+
+else Пользователь не авторизован
+    API --> UI : Требуется авторизация
+    UI --> User : Необходимо авторизоваться
+end
+
+deactivate API
+deactivate UI
+
+@enduml
