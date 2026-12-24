@@ -51,6 +51,11 @@
 | [BPMN TO-BE](06-diagrams/bpmn/TO-BE.svg) | Целевой автоматизированный процесс |
 | [UML Use Case Diagram](06-diagrams/use-case/use-case.png) | Акторы и варианты использования |
 | [Use Case Specification](06-diagrams/use-case/use-case-specification.md) | Основные и альтернативные сценарии |
+| [UML Sequence Diagrams](06-diagrams/sequence/README.md) | Взаимодействие компонентов системы |
+| [SD-001. Открытие отчёта](06-diagrams/sequence/open-report.png) | Авторизация и получение данных |
+| [SD-002. Изменение фильтров](06-diagrams/sequence/change-filters.png) | Фильтрация и пересчёт показателей |
+| [SD-003. Выбор сотрудника](06-diagrams/sequence/select-employee.png) | Обновление графиков |
+| [SD-004. Экспорт отчёта](06-diagrams/sequence/export-report.png) | Формирование Excel-файла |
 
 
 
