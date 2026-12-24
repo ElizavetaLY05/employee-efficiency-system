@@ -56,6 +56,9 @@
 | [SD-002. Изменение фильтров](06-diagrams/sequence/change-filters.png) | Фильтрация и пересчёт показателей |
 | [SD-003. Выбор сотрудника](06-diagrams/sequence/select-employee.png) | Обновление графиков |
 | [SD-004. Экспорт отчёта](06-diagrams/sequence/export-report.png) | Формирование Excel-файла |
+| [Прототип интерфейса](07-prototypes/README.md) | Описание интерфейса и пользовательских сценариев |
+| [Интерактивный прототип](07-prototypes/efficiency-prototype.html) | Демонстрация поведения интерфейса |
+| [Общий вид отчёта](07-prototypes/report-overview.png) | Визуализация аналитического отчёта |
 
 
 
