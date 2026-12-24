@@ -49,6 +49,8 @@
 | [Описание бизнес-процесса](06-diagrams/bpmn/process-description.md) | Участники, этапы, AS-IS и TO-BE |
 | [BPMN AS-IS](06-diagrams/bpmn/AS-IS.svg) | Исходный процесс получения отчётности |
 | [BPMN TO-BE](06-diagrams/bpmn/TO-BE.svg) | Целевой автоматизированный процесс |
+| [UML Use Case Diagram](06-diagrams/use-case/use-case.png) | Акторы и варианты использования |
+| [Use Case Specification](06-diagrams/use-case/use-case-specification.md) | Основные и альтернативные сценарии |
 
 
 
