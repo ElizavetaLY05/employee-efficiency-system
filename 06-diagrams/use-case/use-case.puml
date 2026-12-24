@@ -1,0 +1,56 @@
+
+@startuml
+
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Пользователь отчёта" as User
+actor "Руководитель отдела" as Manager
+actor "Администратор" as Admin
+
+Manager --|> User
+Admin --|> User
+
+rectangle "Отчёт по эффективности сотрудников" {
+
+    usecase "UC-001\nОткрыть отчёт" as UC1
+    usecase "UC-002\nВыбрать отдел" as UC2
+    usecase "UC-003\nВыбрать период" as UC3
+    usecase "UC-004\nПросмотреть показатели отдела" as UC4
+    usecase "UC-005\nПросмотреть показатели сотрудника" as UC5
+    usecase "UC-006\nОтсортировать таблицу" as UC6
+    usecase "UC-007\nПросмотреть распределение часов" as UC7
+    usecase "UC-008\nПросмотреть динамику показателей" as UC8
+    usecase "UC-009\nСбросить выбор сотрудника" as UC9
+    usecase "UC-010\nЭкспортировать отчёт в Excel" as UC10
+
+    usecase "Проверить права доступа" as Auth
+}
+
+User -- UC1
+Admin -- UC2
+User -- UC3
+User -- UC4
+User -- UC5
+User -- UC6
+User -- UC7
+User -- UC8
+User -- UC9
+User -- UC10
+
+UC1 ..> Auth : <<include>>
+UC10 ..> Auth : <<include>>
+
+note right of Manager
+  Доступ только
+  к своему отделу
+end note
+
+note right of Admin
+  Доступ ко всем отделам
+end note
+
+@enduml
