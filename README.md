@@ -62,6 +62,8 @@
 | [Acceptance Criteria](08-acceptance-criteria/README.md) | Критерии приёмки функциональности |
 | [Gherkin Scenarios](08-acceptance-criteria/acceptance-criteria.feature) | Сценарии Given / When / Then |
 | [Acceptance Criteria Registry](08-acceptance-criteria/acceptance-criteria.md) | Реестр критериев и связь с требованиями |
+| [Requirements Traceability Matrix](09-traceability-matrix/traceability-matrix.md) | Трассировка требований и проектных артефактов |
+| [Coverage Analysis](09-traceability-matrix/coverage-analysis.md) | Анализ полноты покрытия требований |
 
 
 
