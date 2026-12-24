@@ -1,0 +1,74 @@
+
+@startuml
+
+title SD-004. Экспорт отчёта в Excel
+
+autonumber
+skinparam shadowing false
+hide footbox
+
+actor "Пользователь" as User
+boundary "Frontend" as UI
+control "Backend" as API
+control "Модуль расчётов" as Calc
+control "Модуль экспорта" as Export
+database "База данных" as DB
+
+User -> UI : Нажать «Экспорт в Excel»
+activate UI
+
+UI -> UI : Получить текущие фильтры,\nобласть экспорта и сортировку
+
+UI -> API : Запросить экспорт отчёта
+activate API
+
+API -> API : Проверить авторизацию
+API -> API : Проверить роль и область доступа
+
+alt Экспорт разрешён
+
+    API -> DB : Получить доступные данные\nс учётом параметров экспорта
+    DB --> API : Исходные данные
+
+    API -> Calc : Рассчитать показатели
+    activate Calc
+
+    Calc --> API : Рассчитанные показатели
+    deactivate Calc
+
+    API -> API : Применить сортировку
+    API -> API : Сохранить руководителя первой строкой,\nесли он входит в область экспорта
+
+    API -> Export : Сформировать XLSX
+    activate Export
+
+    Export -> Export : Подготовить структуру файла
+    Export -> Export : Заполнить данными
+
+    alt Файл успешно сформирован
+
+        Export --> API : XLSX-файл
+        API --> UI : Файл для скачивания
+        UI --> User : Скачать отчёт
+
+    else Ошибка формирования
+
+        Export --> API : Ошибка экспорта
+        API --> UI : Сообщение об ошибке
+        UI --> User : Не удалось сформировать файл
+
+    end
+
+    deactivate Export
+
+else Экспорт запрещён
+
+    API --> UI : Отказ в доступе
+    UI --> User : Недостаточно прав
+
+end
+
+deactivate API
+deactivate UI
+
+@enduml
