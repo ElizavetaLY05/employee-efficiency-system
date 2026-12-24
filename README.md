@@ -59,6 +59,9 @@
 | [Прототип интерфейса](07-prototypes/README.md) | Описание интерфейса и пользовательских сценариев |
 | [Интерактивный прототип](07-prototypes/efficiency-prototype.html) | Демонстрация поведения интерфейса |
 | [Общий вид отчёта](07-prototypes/report-overview.png) | Визуализация аналитического отчёта |
+| [Acceptance Criteria](08-acceptance-criteria/README.md) | Критерии приёмки функциональности |
+| [Gherkin Scenarios](08-acceptance-criteria/acceptance-criteria.feature) | Сценарии Given / When / Then |
+| [Acceptance Criteria Registry](08-acceptance-criteria/acceptance-criteria.md) | Реестр критериев и связь с требованиями |
 
 
 
