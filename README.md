@@ -28,12 +28,16 @@
 Подготовлено техническое задание и передано
 технической команде для реализации.
 
+
 ## Документация
 
 | Артефакт | Описание |
 |---|---|
-| [Бизнес-требования (BRD)](01-business-requirements/README.md) | Цели, заинтересованные стороны, требования, Scope |
+| [Бизнес-требования (BRD)](01-business-requirements/README.md) | Цели, Scope, Stakeholders |
+| [Функциональные требования (FR)](02-system-requirements/functional-requirements.md) | Функциональность и трассировка требований |
+| [Нефункциональные требования (NFR)](02-system-requirements/non-functional-requirements.md) | Производительность, безопасность, надёжность |
 | [Техническое задание](employee_efficiency_public.docx) | Обезличенное ТЗ |
+
 
 ## Конфиденциальность
 
