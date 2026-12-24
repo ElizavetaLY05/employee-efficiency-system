@@ -1,0 +1,78 @@
+
+@startuml
+
+title SD-002. Изменение фильтров отчёта
+
+autonumber
+skinparam shadowing false
+hide footbox
+
+actor "Пользователь" as User
+boundary "Frontend" as UI
+control "Backend" as API
+control "Модуль расчётов" as Calc
+database "База данных" as DB
+
+User -> UI : Изменить фильтр
+activate UI
+
+alt Изменение отчётного периода
+
+    UI -> UI : Установить новый период
+    UI -> UI : Сбросить выбор сотрудника
+
+else Изменение отдела
+
+    alt Администратор
+        UI -> UI : Установить выбранный отдел
+    else Руководитель
+        UI -> UI : Фильтр отдела заблокирован
+    end
+
+end
+
+opt Допустимое изменение фильтра
+
+    UI -> API : Запросить данные\n(departmentId, period)
+    activate API
+
+    API -> API : Проверить права доступа
+
+    alt Доступ разрешён
+
+        API -> DB : Получить данные\nпо отделу и периоду
+        DB --> API : Исходные данные
+
+        API -> Calc : Пересчитать показатели
+        activate Calc
+
+        Calc -> Calc : Рассчитать метрики сотрудников
+        Calc -> Calc : Агрегировать показатели отдела
+        Calc -> Calc : Подготовить данные графиков
+
+        Calc --> API : Обновлённые показатели
+        deactivate Calc
+
+        API --> UI : Данные отчёта
+
+        UI -> UI : Обновить карточки (Б)
+        UI -> UI : Обновить таблицу (В)
+        UI -> UI : Обновить диаграмму (Г)
+        UI -> UI : Обновить график (Д)
+
+        UI --> User : Обновлённый отчёт
+
+    else Доступ запрещён
+
+        API --> UI : Отказ в доступе
+        UI --> User : Недостаточно прав
+
+    end
+
+    deactivate API
+
+end
+
+deactivate UI
+
+@enduml
